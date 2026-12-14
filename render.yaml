@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: fiorilli-copilot-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node apps/server/src/server.ts
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: COPILOT_TOKEN
+        generateValue: true
